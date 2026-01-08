@@ -7,5 +7,55 @@
 </head>
 <body>
     <h1>Hello</h1>
+    <h2>お知らせ</h2>
+    <ul>
+        <li>
+            <h3>お知らせです</h3>
+            <p>お知らせですお知らせです</p>
+        </li>
+        <li>
+            <h3>お知らせです</h3>
+            <p>お知らせですお知らせです</p>
+        </li>
+    </ul>
+    <ul id="news"></ul>
+    <script src="https://cdn.jsdelivr.net/npm/microcms-js-sdk@3.1.1/dist/umd/microcms-js-sdk.min.js"></script>
+    <script>
+        // import { createClient } from 'microcms-js-sdk'; //ES6
+        // const { createClient } = require('microcms-js-sdk');
+        const { createClient } = microcms;
+        // Initialize Client SDK.
+        const client = createClient({
+            serviceDomain: 'YOUR_DOMAIN', // YOUR_DOMAIN is the XXXX part of XXXX.microcms.io
+            apiKey: 'apiKey',
+            // retry: true // Retry attempts up to a maximum of two times.
+        });
+        client
+            .get({
+                endpoint: 'news',
+            })
+            .then((res) => {
+                const news = document.querySelector('#news')
+
+                res.contents.forEach(content => {
+                    const li = document.createElement('li')
+                    const h3 = document.createElement('h3')
+
+
+
+                    h3.textContent = content.title
+                    const p = document.createElement('p')
+                    p.textContent = content.body
+                    li.appendChild(h3)
+                    li.appendChild(p)
+                    news.appendChild(li)
+                    
+                    
+                    console.log(li)
+                    console.log(content.title)
+                    
+                });
+            });
+    </script>
 </body>
 </html>
